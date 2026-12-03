@@ -28,6 +28,9 @@ gh auth status >/dev/null 2>&1 || die "gh is not signed in (gh auth login)"
 [ -f "$NOTES" ] || die "missing $NOTES"
 [ -f "$SPL" ] || die "missing $SPL"
 grep -q "^version = ${V}$" "$APPCONF" || die "$APPCONF is not version $V"
+APPREADME="app/second_opinion_triage/README.md"   # shown on Splunkbase: keep its version current
+grep -q "^Version ${V} " "$APPREADME" || die "$APPREADME does not say Version $V"
+grep -q '"version": "'"${V}"'"' app/second_opinion_triage/app.manifest || die "app.manifest is not version $V"
 [ -z "$(git status --porcelain)" ] || die "uncommitted changes; commit first"
 [ "$(git rev-parse --abbrev-ref HEAD)" = "main" ] || die "not on main"
 
